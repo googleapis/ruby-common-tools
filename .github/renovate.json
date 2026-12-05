@@ -1,10 +1,48 @@
 {
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "config:base",
+    "config:recommended",
     ":disableDependencyDashboard"
   ],
+  "rangeStrategy": "widen",
+  "timezone": "UTC",
   "ignorePaths": [
+    "**/node_modules/**",
+    "**/bower_components/**",
+    "**/vendor/**",
+    "**/examples/**",
+    "**/__tests__/**",
+    "**/test/**",
+    "**/tests/**",
+    "**/__fixtures__/**",
+    "**/.mise/locks/**",
+    "**/.config/mise/locks/**",
     "toys/release/.data/requirements/**"
   ],
-  "rangeStrategy": "widen"
+  "packageRules": [
+    {
+      "description": "Group GitHub Actions updates monthly to reduce fork-PR approval toil",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchDepTypes": [
+        "action",
+        "workflow"
+      ],
+      "groupName": "github-actions",
+      "schedule": [
+        "* * 4-5 * *"
+      ]
+    },
+    {
+      "description": "Manage workflow Ruby versions manually rather than via Renovate",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchDatasources": [
+        "ruby-version"
+      ],
+      "enabled": false
+    }
+  ]
 }
